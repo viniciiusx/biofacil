@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BioFácil — Sua página de links na bio</title>
 <meta name="description" content="Crie grátis a página de links do seu negócio: WhatsApp, agendamento, Instagram e preços num link só pra bio.">
-<link rel="icon" href="gotinha.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='24' cy='26' r='17' fill='%23171a21'/%3E%3Ccircle cx='76' cy='26' r='17' fill='%23171a21'/%3E%3Ccircle cx='50' cy='55' r='38' fill='white'/%3E%3Cellipse cx='35' cy='52' rx='9' ry='13' fill='%23171a21' transform='rotate(-18 35 52)'/%3E%3Cellipse cx='65' cy='52' rx='9' ry='13' fill='%23171a21' transform='rotate(18 65 52)'/%3E%3Ccircle cx='36' cy='50' r='4' fill='white'/%3E%3Ccircle cx='64' cy='50' r='4' fill='white'/%3E%3Cellipse cx='50' cy='68' rx='7' ry='5' fill='%23171a21'/%3E%3Cpath d='M18 40 Q50 8 82 40 Q50 28 18 40' fill='%2300c853'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--verde:#00c853;--verde2:#00e676;--preto:#0d1117;--cinza:#5b6472;--fundo:#f6f7f9;--borda:#e3e6ea;--erro:#d32f2f}
@@ -146,6 +146,99 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--verde2);border-c
 .rodape{text-align:center;color:var(--cinza);font-size:13px;padding:26px 16px}
 .qr{text-align:center}
 .qr img{width:200px;height:200px}
+
+/* ===== Interface da plataforma — visual novo com o panda ===== */
+body{background:radial-gradient(900px 420px at 85% -120px,rgba(0,230,118,.14),transparent),radial-gradient(700px 380px at -10% 30%,rgba(0,200,83,.08),transparent),var(--fundo)}
+.topo{background:rgba(13,17,23,.92);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(13,17,23,.25);padding:10px 16px}
+.topo .logo-panda{width:46px;height:46px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1d3a28,#0d1117 72%);border:2px solid var(--verde2);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .2s}
+.topo .logo-panda:hover{transform:rotate(-6deg) scale(1.08)}
+.topo .logo-panda svg{width:42px;height:42px}
+.topo .marca-nome{line-height:1.1}
+.topo .marca-nome b{font-size:19px;background:linear-gradient(90deg,#fff,#b9ffd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topo .marca-nome small{display:block;font-size:11px;color:#9fb3a8;font-weight:600}
+.topo a,.topo button{padding:8px 12px;border-radius:99px;transition:background .15s,transform .15s}
+.topo a:hover,.topo button:hover{background:rgba(255,255,255,.12)}
+.topo a:active,.topo button:active{transform:scale(.95)}
+.btn{background:linear-gradient(135deg,var(--verde2),var(--verde));box-shadow:0 8px 20px rgba(0,200,83,.32);border-radius:14px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,200,83,.4)}
+.btn.sec{background:#fff;box-shadow:0 4px 14px rgba(13,17,23,.07)}
+.btn.perigo{background:#fff;box-shadow:none}
+.card{border-radius:20px;box-shadow:0 8px 28px rgba(13,17,23,.06)}
+input,textarea,select{border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 4px rgba(0,230,118,.22)}
+.abas{gap:8px}
+.abas button{border-radius:99px;transition:all .15s}
+.abas button:hover{border-color:var(--verde);transform:translateY(-1px)}
+.abas button.ativa{background:linear-gradient(135deg,#1d3a28,var(--preto));border-color:var(--verde);box-shadow:0 6px 16px rgba(0,200,83,.25)}
+.plano{border-radius:22px;transition:transform .2s,box-shadow .2s}
+.plano:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(13,17,23,.12)}
+.plano.pro{border:2px solid var(--verde)}
+.plano li:before{content:"✓";background:#e6f7ec;border-radius:50%;width:19px;height:19px;display:flex;align-items:center;justify-content:center;font-size:12px;left:0;top:6px}
+.plano li.nao:before{background:#eef0f2}
+.selo{background:linear-gradient(135deg,var(--verde2),var(--verde));animation:seloPulsa 2.4s ease-in-out infinite}
+@keyframes seloPulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hero{position:relative;overflow:hidden;padding:40px 20px 44px;background:radial-gradient(640px 340px at 50% -60px,rgba(0,230,118,.4),transparent),radial-gradient(420px 300px at 88% 110%,rgba(0,200,83,.22),transparent),var(--preto)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:230px;height:230px;left:-80px;top:-60px;background:radial-gradient(circle,rgba(0,230,118,.28),transparent 68%);animation:blobFlutua 7s ease-in-out infinite alternate}
+.hero:after{width:290px;height:290px;right:-110px;bottom:-130px;background:radial-gradient(circle,rgba(0,230,118,.2),transparent 68%);animation:blobFlutua 9s ease-in-out infinite alternate-reverse}
+@keyframes blobFlutua{from{transform:translateY(0) scale(1)}to{transform:translateY(34px) scale(1.12)}}
+.hero>*{position:relative;z-index:1}
+.hero .badge{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.45);color:#b9ffd6;font-size:13px;font-weight:800;letter-spacing:.3px}
+.hero h1{font-size:clamp(28px,6vw,38px)}
+.hero h1 .destaque{background:linear-gradient(90deg,var(--verde2),#7dffb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .btn{max-width:360px;padding:16px;font-size:17px}
+.hero .btn:after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);animation:pubBrilho 3.4s ease-in-out infinite}
+.hero .link-planos{display:inline-block;margin-top:16px;color:#b9ffd6;font-weight:800}
+.hero .link-planos:hover{text-decoration:underline}
+.hero .confianca{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hero .confianca span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:700;color:#e6f2ea}
+.panda-palco{position:relative;width:216px;margin:8px auto 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.panda-palco .anel{position:absolute;inset:16px 4px 2px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,118,.34),transparent 66%);animation:anelPulsa 3s ease-in-out infinite}
+@keyframes anelPulsa{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.1);opacity:1}}
+.panda-fala{position:absolute;top:-6px;right:-58px;max-width:168px;background:#fff;color:#16191d;font-size:13.5px;font-weight:800;line-height:1.3;padding:10px 13px;border-radius:16px;border-bottom-left-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:falaBalanca 3.6s ease-in-out infinite;z-index:2;text-align:left}
+@keyframes falaBalanca{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-5px)}}
+@media(max-width:560px){.panda-fala{right:-14px;max-width:138px;font-size:12.5px}}
+.panda-palco.pulando .panda-svg{animation:pandaPulo .72s cubic-bezier(.28,.84,.42,1)}
+@keyframes pandaPulo{0%{transform:translateY(0)}35%{transform:translateY(-34px) rotate(-4deg)}55%{transform:translateY(0) scale(1.06,.9)}72%{transform:translateY(-13px) rotate(3deg)}100%{transform:translateY(0)}}
+.coracao{position:absolute;bottom:56px;font-size:20px;pointer-events:none;animation:coracaoSobe 1.15s ease-out forwards;z-index:3}
+@keyframes coracaoSobe{0%{transform:translateY(0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translateY(-118px) translateX(var(--dx,0px)) scale(1.25) rotate(14deg);opacity:0}}
+.panda-mini-palco{width:118px;margin:0 auto 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.panda-mini-palco.pulando .panda-svg{animation:pandaPulo .72s cubic-bezier(.28,.84,.42,1)}
+
+/* ===== Mascote panda — 100% SVG + CSS, sem imagem externa ===== */
+.panda-svg{display:block;width:100%;height:auto;overflow:visible;animation:pandaFlutua 3.8s ease-in-out infinite}
+@keyframes pandaFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.panda-svg .cabeca{transform-box:fill-box;transform-origin:50% 82%;animation:pandaCabeca 4.6s ease-in-out infinite}
+@keyframes pandaCabeca{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.panda-svg .orelha{transform-box:fill-box;transform-origin:50% 88%}
+.panda-svg .orelha-e{animation:pandaOrelha 3.1s ease-in-out infinite}
+.panda-svg .orelha-d{animation:pandaOrelha 3.1s ease-in-out .55s infinite reverse}
+@keyframes pandaOrelha{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-11deg)}94%{transform:rotate(8deg)}}
+.panda-svg .olhos{transform-box:fill-box;transform-origin:50% 50%;animation:pandaPisca 4.4s ease-in-out infinite}
+@keyframes pandaPisca{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.07)}97%{transform:scaleY(1)}}
+.panda-svg .pupilas{animation:pandaOlha 7s ease-in-out infinite}
+@keyframes pandaOlha{0%,22%,100%{transform:translate(0,0)}34%,52%{transform:translate(2.6px,.8px)}66%,84%{transform:translate(-2.6px,.8px)}}
+.panda-svg .braco-acena{transform-box:fill-box;transform-origin:16% 88%;animation:pandaAcena 1.9s ease-in-out infinite}
+@keyframes pandaAcena{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(17deg)}}
+.panda-svg .braco-celular{transform-box:fill-box;transform-origin:78% 22%;animation:pandaCelular 3.8s ease-in-out infinite}
+@keyframes pandaCelular{0%,100%{transform:rotate(0)}50%{transform:rotate(-3.5deg) translateY(-3px)}}
+.panda-svg .tela-brilho{animation:telaPulsa 2.2s ease-in-out infinite}
+@keyframes telaPulsa{0%,100%{opacity:.25}50%{opacity:.75}}
+.panda-svg .barriga{transform-box:fill-box;transform-origin:50% 60%;animation:pandaRespira 3.8s ease-in-out infinite}
+@keyframes pandaRespira{0%,100%{transform:scale(1)}50%{transform:scale(1.045,1.03)}}
+.panda-svg .pe{transform-box:fill-box;transform-origin:50% 20%}
+.panda-svg .pe-e{animation:pandaPe 1.9s ease-in-out infinite}
+.panda-svg .pe-d{animation:pandaPe 1.9s ease-in-out .95s infinite}
+@keyframes pandaPe{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg) translateY(-2px)}}
+.panda-svg .brilho{transform-box:fill-box;transform-origin:50% 50%;animation:pandaBrilho 2.6s ease-in-out infinite}
+.panda-svg .brilho.b2{animation-delay:.7s}
+.panda-svg .brilho.b3{animation-delay:1.35s}
+@keyframes pandaBrilho{0%,100%{transform:scale(.55) rotate(0);opacity:.25}50%{transform:scale(1.15) rotate(24deg);opacity:1}}
+.panda-svg .sombra{transform-box:fill-box;transform-origin:50% 50%;animation:sombraPulsa 3.8s ease-in-out infinite}
+@keyframes sombraPulsa{0%,100%{transform:scaleX(1);opacity:.32}50%{transform:scaleX(.86);opacity:.2}}
+@media(prefers-reduced-motion:reduce){
+  .panda-svg,.panda-svg *,.panda-fala,.panda-palco .anel,.hero:before,.hero:after,.hero .btn:after,.selo{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -348,8 +441,113 @@ const DB = SUPA ? SupaDB : LocalDB;
 /* ============================================================
    TELAS
    ============================================================ */
+/* ---------- Mascote panda (SVG desenhado no código, 100% animado) ---------- */
+function pandaSVG(sufixo){
+  const g="pandaGrad-"+sufixo, t="telaGrad-"+sufixo;
+  return `<svg class="panda-svg" viewBox="0 0 280 280" role="img" aria-label="Panda mascote do ${esc(CFG.nomePlataforma||"BioFácil")}">
+  <defs>
+    <linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e676"/><stop offset="1" stop-color="#00a047"/>
+    </linearGradient>
+    <linearGradient id="${t}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9ffd6"/><stop offset="1" stop-color="#00e676"/>
+    </linearGradient>
+  </defs>
+  <g fill="#00e676">
+    <path class="brilho b1" d="M34 58l3.4 9.6L47 71l-9.6 3.4L34 84l-3.4-9.6L21 71l9.6-3.4z"/>
+    <path class="brilho b2" d="M244 44l2.8 7.8L254.6 54.6l-7.8 2.8L244 65.2l-2.8-7.8-7.8-2.8 7.8-2.8z"/>
+    <path class="brilho b3" d="M254 158l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z"/>
+    <circle class="brilho b2" cx="52" cy="128" r="4"/>
+    <circle class="brilho b3" cx="230" cy="104" r="3.4"/>
+  </g>
+  <ellipse class="sombra" cx="140" cy="262" rx="66" ry="10" fill="#000"/>
+  <ellipse class="pe pe-e" cx="96" cy="252" rx="31" ry="13" fill="#171a21" transform="rotate(-7 96 252)"/>
+  <ellipse class="pe pe-d" cx="184" cy="252" rx="31" ry="13" fill="#171a21" transform="rotate(7 184 252)"/>
+  <path d="M70 254 Q60 176 96 154 Q140 136 184 154 Q220 176 210 254 Q140 268 70 254Z" fill="#171a21"/>
+  <ellipse class="barriga" cx="140" cy="212" rx="42" ry="39" fill="#ffffff"/>
+  <path d="M112 240h56l-7-22h-42z" fill="url(#${g})" opacity=".92"/>
+  <path d="M140 152v34" stroke="#00e676" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 158q28 20 56 0" fill="none" stroke="#f5c542" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <circle cx="140" cy="176" r="7" fill="#f5c542"/>
+  <text x="140" y="180.5" text-anchor="middle" font-size="10" font-weight="900" fill="#171a21">🔗</text>
+  <g class="braco-celular">
+    <ellipse cx="68" cy="200" rx="18" ry="43" fill="#171a21" transform="rotate(27 68 200)"/>
+    <g transform="rotate(-11 44 192)">
+      <rect x="22" y="150" width="44" height="78" rx="11" fill="#0d1117" stroke="#00e676" stroke-width="3"/>
+      <rect x="28" y="159" width="32" height="54" rx="6" fill="url(#${t})"/>
+      <rect class="tela-brilho" x="28" y="159" width="32" height="54" rx="6" fill="#ffffff"/>
+      <circle cx="44" cy="176" r="8" fill="#ffffff"/>
+      <circle cx="44" cy="173" r="3.4" fill="#171a21"/>
+      <path d="M38 184q6-5 12 0" stroke="#171a21" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <rect x="34" y="191" width="20" height="5" rx="2.5" fill="#0d1117" opacity=".75"/>
+      <rect x="34" y="200" width="20" height="5" rx="2.5" fill="#0d1117" opacity=".45"/>
+      <rect x="37" y="218" width="14" height="3.4" rx="1.7" fill="#00e676"/>
+    </g>
+    <circle cx="60" cy="218" r="15" fill="#171a21"/>
+    <path d="M51 212q5 5 4 11M61 210q5 5 4 11" stroke="#3a4048" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="braco-acena">
+    <ellipse cx="220" cy="142" rx="17" ry="47" fill="#171a21" transform="rotate(-31 220 142)"/>
+    <circle cx="243" cy="104" r="18" fill="#171a21"/>
+    <ellipse cx="243" cy="109" rx="8" ry="6.4" fill="#ffb3c2"/>
+    <circle cx="233" cy="97" r="3.6" fill="#ffb3c2"/><circle cx="243" cy="93" r="3.6" fill="#ffb3c2"/><circle cx="253" cy="97" r="3.6" fill="#ffb3c2"/>
+  </g>
+  <g class="cabeca">
+    <g class="orelha orelha-e"><circle cx="82" cy="54" r="25" fill="#171a21"/><circle cx="82" cy="56" r="12" fill="#454c57"/></g>
+    <g class="orelha orelha-d"><circle cx="198" cy="54" r="25" fill="#171a21"/><circle cx="198" cy="56" r="12" fill="#454c57"/></g>
+    <ellipse cx="66" cy="92" rx="31" ry="10" fill="#008f3e" transform="rotate(-15 66 92)"/>
+    <circle cx="140" cy="104" r="65" fill="#ffffff"/>
+    <path d="M77 88 Q84 36 140 34 Q196 36 203 88 Q140 66 77 88Z" fill="url(#${g})"/>
+    <path d="M108 44q6 18 2 34M172 44q-6 18-2 34" stroke="#008f3e" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".65"/>
+    <circle cx="140" cy="36" r="7" fill="#0d1117"/>
+    <path d="M196 66q22-14 30 2q-16 8-30-2z" fill="#00c853"/>
+    <path d="M198 66q14-4 26 0" stroke="#008f3e" stroke-width="2.4" fill="none"/>
+    <ellipse cx="111" cy="106" rx="15" ry="21" fill="#171a21" transform="rotate(-18 111 106)"/>
+    <ellipse cx="169" cy="106" rx="15" ry="21" fill="#171a21" transform="rotate(18 169 106)"/>
+    <g class="olhos">
+      <circle cx="112" cy="104" r="10" fill="#ffffff"/>
+      <circle cx="168" cy="104" r="10" fill="#ffffff"/>
+      <g class="pupilas">
+        <circle cx="113" cy="105" r="5.6" fill="#171a21"/>
+        <circle cx="167" cy="105" r="5.6" fill="#171a21"/>
+        <circle cx="115" cy="102.6" r="2" fill="#ffffff"/>
+        <circle cx="169" cy="102.6" r="2" fill="#ffffff"/>
+      </g>
+    </g>
+    <circle cx="94" cy="130" r="10" fill="#ffb3c2" opacity=".75"/>
+    <circle cx="186" cy="130" r="10" fill="#ffb3c2" opacity=".75"/>
+    <ellipse cx="140" cy="132" rx="25" ry="17" fill="#fff4e8"/>
+    <ellipse cx="140" cy="125" rx="8.6" ry="6" fill="#171a21"/>
+    <path d="M140 131v5M140 136q-8 9-17 3M140 136q8 9 17 3" stroke="#171a21" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M131 144q9 8 18 0q-2 10-9 10t-9-10z" fill="#ff8fab"/>
+  </g>
+</svg>`;
+}
+const FALAS_PANDA=["Oi! Bora montar tua página? 🐼","Teu link na bio, tudo num lugar só! 🔗","Grátis pra começar, sem cartão! 💚","Capa, fotos, preços e WhatsApp juntos! 📸","Toca de novo, eu gosto! 😄"];
+let falaAtual=0;
+function pandaReagir(el){
+  const palco=el.closest(".panda-palco,.panda-mini-palco")||el;
+  palco.classList.remove("pulando"); void palco.offsetWidth; palco.classList.add("pulando");
+  setTimeout(()=>palco.classList.remove("pulando"),760);
+  const fala=document.getElementById("panda-fala");
+  if(fala){ falaAtual=(falaAtual+1)%FALAS_PANDA.length; fala.textContent=FALAS_PANDA[falaAtual]; }
+  for(let i=0;i<6;i++){
+    const c=document.createElement("span");
+    c.className="coracao"; c.textContent=["💚","✨","🔗"][i%3];
+    c.style.left=(28+Math.random()*58)+"%";
+    c.style.setProperty("--dx",Math.round(Math.random()*90-45)+"px");
+    c.style.animationDelay=(i*0.07)+"s";
+    palco.appendChild(c); setTimeout(()=>c.remove(),1500);
+  }
+}
+function observarReveal(){
+  const obs=new IntersectionObserver(entradas=>{
+    entradas.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visivel"); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll(".reveal:not(.visivel)").forEach(el=>obs.observe(el));
+}
 function topo(logado){
-  return `<div class="topo"><img src="gotinha.webp" alt=""><b>${esc(CFG.nomePlataforma||"BioFácil")}</b><div class="sp"></div>
+  return `<div class="topo"><div class="logo-panda">${pandaSVG("topo")}</div><div class="marca-nome"><b>${esc(CFG.nomePlataforma||"BioFácil")}</b><small>sua página na bio</small></div><div class="sp"></div>
   ${logado?`<a href="#/painel">Meu painel</a><button onclick="sair()">Sair</button>`
           :`<a href="#/entrar">Entrar</a><a href="#/criar" style="font-weight:800;color:var(--verde2)">Criar grátis</a>`}</div>`;
 }
@@ -360,17 +558,23 @@ function telaInicio(){
   document.title=(CFG.nomePlataforma||"BioFácil")+" — Sua página de links na bio";
   $("#app").innerHTML = topo(!!DB.sessao()) + `
   <div class="hero">
-    <img src="gotinha.webp" alt="Gotinha">
-    <h1>Todos os links do seu negócio<br>num link só pra bio</h1>
+    <span class="badge">🐼 Feito pra negócio local</span>
+    <div class="panda-palco" onclick="pandaReagir(this)" role="button" aria-label="Tocar no panda mascote" title="Toca no panda!">
+      <div class="anel"></div>
+      <div class="panda-fala" id="panda-fala">${FALAS_PANDA[0]}</div>
+      ${pandaSVG("hero")}
+    </div>
+    <h1>Todos os links do seu negócio<br>num <span class="destaque">link só pra bio</span></h1>
     <p>Uma landing page bonita do seu negócio: capa com foto, WhatsApp, agendamento, Instagram, serviços, preços e galeria — em português, pronta em 2 minutos.</p>
     <a class="btn" href="#/criar">Criar minha página grátis</a>
-    <p style="margin-top:14px;font-size:14px">Sem cartão. Sem mensalidade no plano grátis.</p>
+    <br><a class="link-planos" href="#planos" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'});return false">Ver os planos ↓</a>
+    <div class="confianca"><span>✅ Grátis pra começar</span><span>💚 Pix em real</span><span>⚡ Pronto em 2 minutos</span><span>🚫 Sem cartão</span></div>
   </div>
-  <div class="wrap larga">
+  <div class="wrap larga" id="planos">
     <h2 style="text-align:center;margin:26px 0 4px">Planos</h2>
     <p class="mut" style="text-align:center;margin-bottom:16px">Comece grátis. Quando o negócio crescer, o Pro libera tudo — pagando no Pix, em real.</p>
     <div class="planos">
-      <div class="plano">
+      <div class="plano reveal">
         <h3>Grátis</h3><div class="preco">R$ 0</div>
         <ul>
           <li>Landing page com capa, foto e descrição</li>
@@ -383,7 +587,7 @@ function telaInicio(){
         </ul>
         <a class="btn sec" href="#/criar">Começar grátis</a>
       </div>
-      <div class="plano pro">
+      <div class="plano pro reveal" style="--d:.12s">
         <h3>Pro <span class="selo">MAIS COMPLETO</span></h3>
         <div class="preco">${esc(CFG.precoMensal||"R$ 14,90/mês")}</div>
         <p class="mut">ou ${esc(CFG.precoAnual||"R$ 119,90/ano")} no Pix</p>
@@ -401,18 +605,20 @@ function telaInicio(){
         <a class="btn" href="#/criar">Criar grátis e virar Pro</a>
       </div>
     </div>
-    <div class="card" style="text-align:center">
+    <div class="card reveal" style="text-align:center">
       <b>Feito pra negócio local:</b> barbearia, salão, lojinha, lanchonete, manicure, oficina…
       <p class="mut" style="margin-top:6px">Você monta sozinho em 2 minutos ou a gente monta pra você.</p>
     </div>
   </div>
-  <div class="rodape">${esc(CFG.nomePlataforma||"BioFácil")} — sua página profissional na bio.${SUPA?"":"<br><b>Modo de teste local:</b> contas ficam só neste aparelho até ligar a nuvem."}</div>`;
+  <div class="rodape">🐼 ${esc(CFG.nomePlataforma||"BioFácil")} — sua página profissional na bio.${SUPA?"":"<br><b>Modo de teste local:</b> contas ficam só neste aparelho até ligar a nuvem."}</div>`;
+  observarReveal();
 }
 
 function telaAuth(criar){
   $("#app").innerHTML = topo(false) + `<div class="wrap">
     <div class="card">
-      <h2>${criar?"Criar minha página grátis":"Entrar"}</h2>
+      <div class="panda-mini-palco" onclick="pandaReagir(this)" role="button" aria-label="Tocar no panda mascote">${pandaSVG("auth")}</div>
+      <h2 style="text-align:center">${criar?"Criar minha página grátis":"Entrar"}</h2>
       <div class="erro" id="erro"></div>
       ${criar?`<label>Nome do negócio</label><input id="nome" placeholder="Ex.: Barbearia do Zé">
       <label>Nome do seu link</label><input id="username" placeholder="Ex.: barbeariadoze" autocapitalize="none">
@@ -716,7 +922,8 @@ async function telaAdmin(){
   const autorizado = SUPA ? (pro&&pro.is_admin) : sessionStorage.getItem("biofacil_admin")==="1";
   if(!autorizado){
     $("#app").innerHTML=topo(!!DB.sessao())+`<div class="wrap"><div class="card">
-      <h2>Administração</h2><div class="erro" id="erro"></div>
+      <div class="panda-mini-palco" onclick="pandaReagir(this)" role="button" aria-label="Tocar no panda mascote">${pandaSVG("admin")}</div>
+      <h2 style="text-align:center">Administração</h2><div class="erro" id="erro"></div>
       ${SUPA?`<p class="mut">Entre com a sua conta de administrador (is_admin) e volte aqui.</p>
               <div style="height:12px"></div><a class="btn" href="#/entrar">Entrar</a>`
             :`<label>Senha de administrador</label><input id="adm-senha" type="password">
@@ -902,10 +1109,7 @@ async function telaPublica(username){
       <div class="contador" id="lightbox-contador"></div>
     </div>
   </div>`;
-  const obs=new IntersectionObserver(entradas=>{
-    entradas.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visivel"); obs.unobserve(e.target); } });
-  },{threshold:0.12});
-  document.querySelectorAll(".reveal:not(.visivel)").forEach(el=>obs.observe(el));
+  observarReveal();
 }
 
 /* ---------- Roteador ---------- */

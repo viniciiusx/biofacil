@@ -11,7 +11,9 @@ Nome provisório: **BioFácil** (troca fácil no `config.js`).
 - `config.js` — preços, chave Pix, WhatsApp de suporte, senha do admin
   local e ligação com o Supabase
 - `supabase-schema.sql` — banco de dados pronto pra colar no Supabase
-- `gotinha.webp` — mascote
+- Mascote: panda estiloso desenhado em SVG/CSS dentro do próprio
+  `index.html` (100% animado, sem imagem externa). O antigo
+  `gotinha.webp` foi removido — apagar também do repositório ao publicar.
 
 ## Como funciona hoje (modo local / teste)
 
