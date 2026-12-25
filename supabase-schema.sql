@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   business_name text not null default '',
   bio text not null default '',
   avatar_url text not null default '',
+  cover_url text not null default '',          -- capa/banner do negócio
   theme text not null default 'verde',
   custom_color text not null default '',
   plan text not null default 'free',          -- 'free' ou 'pro'
@@ -20,6 +21,9 @@ create table if not exists public.profiles (
   is_admin boolean not null default false,     -- true só na conta do Antonio
   created_at timestamptz not null default now()
 );
+
+-- Se o banco já existia sem a capa, esta linha adiciona a coluna:
+alter table public.profiles add column if not exists cover_url text not null default '';
 
 -- Botões da página
 create table if not exists public.buttons (
@@ -43,7 +47,7 @@ create table if not exists public.price_items (
   sort int not null default 0
 );
 
--- Galeria de fotos (recurso Pro, até 12)
+-- Galeria de fotos (grátis até 3, Pro até 12 — limite aplicado no site)
 create table if not exists public.gallery (
   id uuid primary key default gen_random_uuid(),
   profile_id uuid not null references public.profiles(id) on delete cascade,

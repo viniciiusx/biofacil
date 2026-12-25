@@ -63,23 +63,86 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--verde2);border-c
 .grafico .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
 .grafico .barra{width:100%;background:var(--verde);border-radius:6px 6px 0 0;min-height:3px}
 .grafico span{font-size:11px;color:var(--cinza)}
-/* página pública */
-.pub{min-height:100vh;padding:36px 18px 28px;text-align:center}
-.pub .avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:0 auto;display:block;border:3px solid rgba(255,255,255,.35)}
-.pub .avatar-letra{width:104px;height:104px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#fff}
-.pub h1{font-size:25px;margin:14px 0 4px}
-.pub .bio{opacity:.85;max-width:400px;margin:0 auto 24px;white-space:pre-line}
-.pub .botoes{max-width:440px;margin:0 auto;display:grid;gap:12px}
-.pub .botao{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;font-size:16.5px;font-weight:700;text-align:left;transition:transform .12s}
+/* página pública — landing page do negócio */
+.pub{min-height:100vh;padding:0 0 118px}
+.pub-wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.pub .hero-card{position:relative;border-radius:0 0 30px 30px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.pub .hero-card .capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:pubZoom 14s ease-in-out infinite alternate}
+.pub .hero-card .capa-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 38%,rgba(0,0,0,.72) 88%)}
+.pub .hero-conteudo{position:relative;z-index:2;width:100%;padding:74px 20px 20px;color:#fff}
+.pub .hero-linha{display:flex;align-items:center;gap:14px}
+.pub .avatar{width:86px;height:86px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.pub .avatar-letra{width:86px;height:86px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff;border:3px solid rgba(255,255,255,.9)}
+.pub h1{font-size:clamp(25px,6vw,36px);line-height:1.12;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.pub .usuario{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);font-size:13px;font-weight:700}
+.pub .compartilhar{position:absolute;top:14px;right:14px;z-index:3;border:0;border-radius:99px;padding:9px 14px;background:rgba(0,0,0,.42);color:#fff;font-size:13.5px;font-weight:800;backdrop-filter:blur(6px);transition:transform .15s}
+.pub .compartilhar:active{transform:scale(.94)}
+.pub .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pub .chip{padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
+.pub .cta-principal{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;padding:17px 20px;border-radius:16px;font-size:17px;font-weight:900;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.28);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.pub .cta-principal:hover{transform:translateY(-2px)}
+.pub .cta-principal:active{transform:scale(.98)}
+.pub .cta-principal:after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);animation:pubBrilho 3.2s ease-in-out infinite}
+.pub .secao{margin-top:30px;text-align:left}
+.pub .secao-cab{margin-bottom:13px}
+.pub .secao-cab small{display:block;font-size:11.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;opacity:.72}
+.pub .secao-cab h2{font-size:22px;line-height:1.2;margin-top:2px}
+.pub .sobre{padding:18px;border-radius:18px;background:rgba(128,128,128,.13);background:color-mix(in srgb,currentColor 7%,transparent);border:1px solid rgba(128,128,128,.22);white-space:pre-line;font-size:16px}
+.pub .botoes{display:grid;gap:11px}
+@media(min-width:560px){.pub .botoes{grid-template-columns:1fr 1fr}.pub .botao.destaque{grid-column:1/-1}}
+.pub .botao{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;font-size:16px;font-weight:800;text-align:left;position:relative;overflow:hidden;transition:transform .16s,box-shadow .16s}
+.pub .botao:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.2)}
 .pub .botao:active{transform:scale(.97)}
-.pub .botao .seta{margin-left:auto;opacity:.55}
-.pub .precos,.pub .galeria{max-width:440px;margin:26px auto 0;text-align:left}
-.pub .precos h2,.pub .galeria h2{font-size:17px;text-align:center;margin-bottom:12px}
-.pub .preco-linha{display:flex;justify-content:space-between;gap:14px;padding:11px 4px;border-bottom:1px solid rgba(128,128,128,.25)}
-.pub .galeria .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pub .galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-.pub .marca{margin-top:34px;font-size:13.5px;opacity:.75}
+.pub .botao .icone{width:44px;height:44px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;background:rgba(128,128,128,.16)}
+.pub .botao small{display:block;font-size:12.5px;font-weight:600;opacity:.68;margin-top:1px}
+.pub .botao .seta{margin-left:auto;font-size:22px;opacity:.55;transition:transform .16s}
+.pub .botao:hover .seta{transform:translateX(3px)}
+.pub .precos-card{padding:8px 18px;border-radius:18px;background:rgba(128,128,128,.13);background:color-mix(in srgb,currentColor 7%,transparent);border:1px solid rgba(128,128,128,.22)}
+.pub .preco-linha{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px dashed rgba(128,128,128,.3)}
+.pub .preco-linha:last-child{border-bottom:0}
+.pub .preco-linha .pontos{flex:1;border-bottom:2px dotted rgba(128,128,128,.35);transform:translateY(-4px)}
+.pub .preco-linha b{padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.pub .carrossel-wrap{position:relative}
+.pub .carrossel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pub .carrossel::-webkit-scrollbar{display:none}
+.pub .foto-card{flex:0 0 84%;scroll-snap-align:center;border:0;padding:0;border-radius:20px;overflow:hidden;position:relative;background:rgba(128,128,128,.2);box-shadow:0 14px 32px rgba(0,0,0,.24);cursor:zoom-in}
+@media(min-width:560px){.pub .foto-card{flex-basis:62%}}
+.pub .foto-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .35s}
+.pub .foto-card:hover img{transform:scale(1.04)}
+.pub .foto-card span{position:absolute;right:10px;bottom:10px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:800;backdrop-filter:blur(5px)}
+.pub .carrossel-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:2px}
+.pub .carrossel-nav button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.14);color:inherit;font-size:19px;font-weight:900}
+.pub .pontinhos{display:flex;gap:6px}
+.pub .pontinhos i{width:8px;height:8px;border-radius:99px;background:currentColor;opacity:.28;transition:all .2s}
+.pub .pontinhos i.ativo{width:24px;opacity:1}
+.pub .grade-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pub .grade-fotos button{border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:rgba(128,128,128,.2)}
+.pub .grade-fotos img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .25s}
+.pub .grade-fotos button:hover img{transform:scale(1.07)}
+.pub .marca{margin-top:36px;text-align:center;font-size:13.5px;opacity:.78}
 .pub .marca a{font-weight:800;color:inherit}
+.pub .barra-fixa{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;width:min(648px,calc(100% - 24px));display:flex;gap:9px;padding:9px;border-radius:19px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);box-shadow:0 16px 38px rgba(0,0,0,.34)}
+.pub .barra-fixa a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:13px;color:#fff;font-weight:900;font-size:15.5px;transition:transform .14s}
+.pub .barra-fixa a:active{transform:scale(.97)}
+.pub .barra-fixa button{border:0;border-radius:13px;padding:0 16px;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:54px 14px 70px}
+.lightbox.aberto{display:flex;animation:pubFade .2s ease}
+.lightbox img{max-width:100%;max-height:100%;border-radius:14px;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lightbox button{position:absolute;border:0;border-radius:50%;width:46px;height:46px;background:rgba(255,255,255,.15);color:#fff;font-size:24px;font-weight:900;backdrop-filter:blur(6px)}
+.lightbox .fechar{top:14px;right:14px}
+.lightbox .ant{left:12px;top:50%;transform:translateY(-50%)}
+.lightbox .prox{right:12px;top:50%;transform:translateY(-50%)}
+.lightbox .contador{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;background:rgba(255,255,255,.14);padding:5px 13px;border-radius:99px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
+.reveal.visivel{opacity:1;transform:none}
+@keyframes pubZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes pubBrilho{0%,55%{left:-70%}85%,100%{left:125%}}
+@keyframes pubFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .pub .hero-card .capa,.pub .cta-principal:after{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .pub *{transition:none!important}
+}
 .rodape{text-align:center;color:var(--cinza);font-size:13px;padding:26px 16px}
 .qr{text-align:center}
 .qr img{width:200px;height:200px}
@@ -93,6 +156,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--verde2);border-c
 const CFG = window.BIOFACIL_CONFIG || {};
 const SUPA = (CFG.supabaseUrl && CFG.supabaseAnonKey) ? {url:CFG.supabaseUrl.replace(/\/$/,""), key:CFG.supabaseAnonKey} : null;
 const LIMITE_GRATIS = 5;
+const FOTOS_GRATIS = 3, FOTOS_PRO = 12;
 const TEMAS = {
   verde:   {nome:"Verde Neon", gratis:true,  fundo:"linear-gradient(180deg,#07130c,#0d1117)", texto:"#fff", botao:"#12241a", botaoTexto:"#eafff2", destaque:"#00e676"},
   azul:    {nome:"Azul",       gratis:true,  fundo:"linear-gradient(180deg,#0a1a33,#0d1526)", texto:"#fff", botao:"#16283f", botaoTexto:"#eaf3ff", destaque:"#4da3ff"},
@@ -101,7 +165,9 @@ const TEMAS = {
   roxo:    {nome:"Roxo",       gratis:false, fundo:"linear-gradient(180deg,#1c0b33,#120826)", texto:"#fff", botao:"#2c1750", botaoTexto:"#f1eaff", destaque:"#a678ff"},
   vermelho:{nome:"Vermelho",   gratis:false, fundo:"linear-gradient(180deg,#2b0606,#170303)", texto:"#fff", botao:"#471010", botaoTexto:"#ffe9e9", destaque:"#ff5252"},
   claro:   {nome:"Claro Clean",gratis:false, fundo:"#f6f7f9", texto:"#16191d", botao:"#ffffff", botaoTexto:"#16191d", destaque:"#16191d"},
-  laranja: {nome:"Laranja",    gratis:false, fundo:"linear-gradient(180deg,#2b1402,#170b01)", texto:"#fff", botao:"#47240a", botaoTexto:"#ffedd9", destaque:"#ff8a3d"}
+  laranja: {nome:"Laranja",    gratis:false, fundo:"linear-gradient(180deg,#2b1402,#170b01)", texto:"#fff", botao:"#47240a", botaoTexto:"#ffedd9", destaque:"#ff8a3d"},
+  oceano:  {nome:"Oceano",     gratis:false, fundo:"linear-gradient(180deg,#03252b,#04141c)", texto:"#eafffb", botao:"#0a3742", botaoTexto:"#d9fffa", destaque:"#00c2a8"},
+  grafite: {nome:"Grafite",    gratis:false, fundo:"linear-gradient(180deg,#23262b,#101216)", texto:"#fff", botao:"#30343c", botaoTexto:"#f2f4f8", destaque:"#9aa7b8"}
 };
 const ICONES = ["🔗","💬","📅","📸","📍","🛍️","💈","💅","🍔","🏋️","🎥","⭐","📞","🌐","💰","🚗"];
 const $ = s => document.querySelector(s);
@@ -130,7 +196,7 @@ const LocalDB = {
     if(db.profiles.some(p=>p.username===username)) throw new Error("Esse nome de link já está em uso. Escolha outro.");
     const id=uid();
     db.users.push({id,email,pass:this.hash(senha)});
-    db.profiles.push({id,username,business_name:nome,bio:"",avatar_url:"",theme:"verde",custom_color:"",plan:"free",pro_until:null,is_admin:false});
+    db.profiles.push({id,username,business_name:nome,bio:"",avatar_url:"",cover_url:"",theme:"verde",custom_color:"",plan:"free",pro_until:null,is_admin:false});
     this.gravar(db);
     localStorage.setItem("biofacil_sessao", id);
     return id;
@@ -296,7 +362,7 @@ function telaInicio(){
   <div class="hero">
     <img src="gotinha.webp" alt="Gotinha">
     <h1>Todos os links do seu negócio<br>num link só pra bio</h1>
-    <p>WhatsApp, agendamento, Instagram, endereço e tabela de preços numa página bonita, em português, pronta em 2 minutos.</p>
+    <p>Uma landing page bonita do seu negócio: capa com foto, WhatsApp, agendamento, Instagram, serviços, preços e galeria — em português, pronta em 2 minutos.</p>
     <a class="btn" href="#/criar">Criar minha página grátis</a>
     <p style="margin-top:14px;font-size:14px">Sem cartão. Sem mensalidade no plano grátis.</p>
   </div>
@@ -307,9 +373,10 @@ function telaInicio(){
       <div class="plano">
         <h3>Grátis</h3><div class="preco">R$ 0</div>
         <ul>
-          <li>Página com foto, nome e descrição</li>
+          <li>Landing page com capa, foto e descrição</li>
           <li>Até ${LIMITE_GRATIS} botões de link</li>
           <li>Botão de WhatsApp</li>
+          <li>Galeria com até ${FOTOS_GRATIS} fotos</li>
           <li>3 temas prontos</li>
           <li>Total de visitas da página</li>
           <li class="nao">Marca da plataforma no rodapé</li>
@@ -327,7 +394,7 @@ function telaInicio(){
           <li>Estatísticas por botão e por dia</li>
           <li>Botão de agendamento</li>
           <li>Tabela de serviços e preços</li>
-          <li>Galeria de fotos do trabalho</li>
+          <li>Galeria completa: até ${FOTOS_PRO} fotos em destaque</li>
           <li>QR Code pra colar na loja</li>
           <li>Suporte no WhatsApp</li>
         </ul>
@@ -419,6 +486,10 @@ function abaPagina(){
     <label>Descrição</label><textarea id="f-bio" rows="3" placeholder="Ex.: Corte, barba e sobrancelha. Seg a sáb, 9h às 19h.">${esc(P.bio)}</textarea>
     <label>Foto/logo (link da imagem)</label><input id="f-avatar" value="${esc(P.avatar_url)}" placeholder="https://...">
     <label>Ou enviar foto do aparelho</label><input id="f-foto" type="file" accept="image/*">
+    <label>🖼️ Capa do negócio (foto grande do topo)</label>
+    <div id="previa-capa">${P.cover_url?`<img src="${esc(P.cover_url)}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:8px">`:'<p class="mut" style="margin-bottom:8px">Sem capa ainda — a página usa sua primeira foto da galeria ou um fundo bonito do tema. Uma foto do seu espaço/trabalho deixa a página muito mais profissional.</p>'}</div>
+    <input id="f-capa" value="${esc(P.cover_url||"")}" placeholder="Link da imagem da capa: https://...">
+    <label>Ou enviar capa do aparelho</label><input id="f-capa-foto" type="file" accept="image/*">
     <label>Tema ${pro?"":"(3 grátis — o resto é Pro)"}</label>
     <div class="temas">${Object.entries(TEMAS).map(([id,t])=>{
       const bloqueado=!t.gratis&&!pro;
@@ -441,6 +512,24 @@ function abaPagina(){
     };
     img.src=URL.createObjectURL(arq);
   };
+  $("#f-capa-foto").onchange=e=>{
+    const arq=e.target.files[0]; if(!arq) return;
+    const img=new Image();
+    img.onload=()=>{
+      // recorta no formato largo da capa (16:9) já no aparelho
+      const alvo=16/9, atual=img.width/img.height;
+      let sw=img.width, sh=img.height, sx=0, sy=0;
+      if(atual>alvo){ sw=img.height*alvo; sx=(img.width-sw)/2; }
+      else { sh=img.width/alvo; sy=(img.height-sh)/2; }
+      const c=document.createElement("canvas"); c.width=1200; c.height=675;
+      c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,1200,675);
+      const url=c.toDataURL("image/jpeg",0.82);
+      $("#f-capa").value=url;
+      $("#previa-capa").innerHTML=`<img src="${url}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:8px">`;
+      aviso("#ok","Capa pronta! Toque em Salvar página.","ok");
+    };
+    img.src=URL.createObjectURL(arq);
+  };
 }
 function escolherTema(id,bloqueado){
   if(bloqueado){ ABA="pro"; return telaPainel(); }
@@ -452,6 +541,7 @@ async function salvarPagina(){
     if(username.length<3) throw new Error("O nome do link precisa de pelo menos 3 caracteres.");
     P.business_name=$("#f-nome").value.trim(); P.username=username;
     P.bio=$("#f-bio").value.trim(); P.avatar_url=$("#f-avatar").value.trim();
+    P.cover_url=$("#f-capa").value.trim();
     if(ehPro(P)&&$("#f-cor")) P.custom_color=$("#f-cor").value;
     await DB.salvarPerfil(P);
     aviso("#ok","Página salva! ✅","ok"); telaPainel();
@@ -508,48 +598,59 @@ async function moverBotao(i,dir){
 
 async function abaExtras(){
   const pro=ehPro(P);
-  if(!pro){
-    $("#aba-conteudo").innerHTML=`<div class="card" style="text-align:center">
-      <div style="font-size:44px">🔒</div><h3>Tabela de preços e galeria são do Pro</h3>
-      <p class="mut" style="margin:10px 0">Mostre seus serviços com preço e fotos do seu trabalho direto na página.</p>
-      <button class="btn" onclick="ABA='pro';telaPainel()">Quero o Pro — ${esc(CFG.precoMensal||"R$ 14,90/mês")}</button></div>`;
-    return;
-  }
-  const precos=await DB.listar("prices",P.id), fotos=await DB.listar("gallery",P.id);
+  const limiteFotos=pro?FOTOS_PRO:FOTOS_GRATIS;
+  const precos=pro?await DB.listar("prices",P.id):[], fotos=await DB.listar("gallery",P.id);
   $("#aba-conteudo").innerHTML=`
-  <div class="card"><h3>💈 Tabela de serviços e preços</h3><div class="erro" id="erro"></div>
+  <div class="card"><h3>📸 Fotos do seu negócio</h3>
+    <p class="mut">Aparecem em destaque na sua página, num carrossel bonito — o cliente toca e amplia. ${pro?"":`No grátis são até ${FOTOS_GRATIS} fotos; no Pro, ${FOTOS_PRO}.`}</p>
+    <div class="erro" id="erro"></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0">
+      ${fotos.map(x=>`<div style="position:relative"><img src="${esc(x.image_url)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px">
+        <button class="icone-btn" style="position:absolute;top:4px;right:4px;padding:2px 7px" onclick="apagarExtra('gallery','${x.id}')">✕</button></div>`).join("")}
+    </div>
+    <label>Enviar foto do aparelho</label><input id="g-foto" type="file" accept="image/*">
+    <label>Ou colar link da foto</label>
+    <div style="display:flex;gap:8px"><input id="g-link" placeholder="https://..." style="flex:1">
+    <button class="btn peq" onclick="adicionarFotoLink(${fotos.length},${limiteFotos})">Adicionar</button></div>
+    <p class="mut" style="margin-top:8px">${fotos.length} de ${limiteFotos} fotos${!pro&&fotos.length>=limiteFotos?` — <a href="#" onclick="ABA='pro';telaPainel();return false"><b>no Pro cabem ${FOTOS_PRO} →</b></a>`:""}</p>
+  </div>
+  ${pro?`<div class="card"><h3>💈 Tabela de serviços e preços</h3>
     ${precos.map(x=>`<div class="item"><div class="linha"><b>${esc(x.name)}</b><span>${esc(x.price)}</span>
       <button class="icone-btn" onclick="apagarExtra('prices','${x.id}')">🗑️</button></div></div>`).join("")||'<p class="mut">Nenhum serviço ainda.</p>'}
     <label>Serviço</label><input id="p-nome" placeholder="Ex.: Corte + barba">
     <label>Preço</label><input id="p-preco" placeholder="Ex.: R$ 45">
     <div style="height:14px"></div><button class="btn" onclick="adicionarPreco(${precos.length})">➕ Adicionar serviço</button>
   </div>
-  <div class="card"><h3>📸 Galeria de fotos (até 12)</h3>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0">
-      ${fotos.map(x=>`<div style="position:relative"><img src="${esc(x.image_url)}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px">
-        <button class="icone-btn" style="position:absolute;top:4px;right:4px;padding:2px 7px" onclick="apagarExtra('gallery','${x.id}')">✕</button></div>`).join("")}
-    </div>
-    <label>Enviar foto do aparelho</label><input id="g-foto" type="file" accept="image/*">
-    <p class="mut" style="margin-top:8px">${fotos.length} de 12 fotos</p>
-  </div>
   <div class="card qr"><h3>QR Code da sua página</h3>
     <p class="mut">Imprima e cole no balcão/espelho. O cliente aponta a câmera e cai na sua página.</p>
     <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(linkPublico(P.username))}" alt="QR Code">
     <p class="mut">${esc(linkPublico(P.username))}</p>
-  </div>`;
+  </div>`
+  :`<div class="card" style="text-align:center">
+      <div style="font-size:40px">🔒</div><h3>Tabela de preços e QR Code são do Pro</h3>
+      <p class="mut" style="margin:10px 0">Mostre serviços com preço na página, tenha até ${FOTOS_PRO} fotos em destaque e o QR Code pra colar na loja.</p>
+      <button class="btn" onclick="ABA='pro';telaPainel()">Quero o Pro — ${esc(CFG.precoMensal||"R$ 14,90/mês")}</button></div>`}`;
   $("#g-foto").onchange=e=>{
     const arq=e.target.files[0]; if(!arq) return;
-    if(fotos.length>=12){ aviso("#erro","Galeria cheia: máximo de 12 fotos."); return; }
+    if(fotos.length>=limiteFotos){ aviso("#erro",pro?"Galeria cheia: máximo de "+FOTOS_PRO+" fotos.":"No grátis são até "+FOTOS_GRATIS+" fotos. No Pro cabem "+FOTOS_PRO+"."); return; }
     const img=new Image();
     img.onload=async()=>{
-      const c=document.createElement("canvas"); const esc2=Math.min(1,720/img.width);
-      c.width=img.width*esc2; c.height=img.height*esc2;
+      const c=document.createElement("canvas");
+      const esc2=Math.min(1,1080/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*esc2); c.height=Math.round(img.height*esc2);
       c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      await DB.salvarItem("gallery",{profile_id:P.id,image_url:c.toDataURL("image/jpeg",0.8),sort:fotos.length});
+      await DB.salvarItem("gallery",{profile_id:P.id,image_url:c.toDataURL("image/jpeg",0.82),sort:fotos.length});
       telaPainel();
     };
     img.src=URL.createObjectURL(arq);
   };
+}
+async function adicionarFotoLink(qtd,limite){
+  const url=$("#g-link").value.trim();
+  if(qtd>=limite) return aviso("#erro","Galeria cheia neste plano.");
+  if(!/^https?:\/\//i.test(url)) return aviso("#erro","Cole um link de imagem válido (começando com https://).");
+  await DB.salvarItem("gallery",{profile_id:P.id,image_url:url,sort:qtd});
+  telaPainel();
 }
 async function adicionarPreco(qtd){
   const nome=$("#p-nome").value.trim(), preco=$("#p-preco").value.trim();
@@ -651,7 +752,59 @@ async function entrarAdmin(){
 }
 async function ativarPro(id,dias){ await DB.adminAtivar(id,dias); telaAdmin(); }
 
-/* ---------- Página pública do cliente ---------- */
+/* ---------- Página pública do cliente (landing page) ---------- */
+let FOTOS_ATUAIS=[], FOTO_ATUAL=0, NOME_ATUAL="";
+function subtituloBotao(b){
+  if(b.type==="whatsapp") return "Responder no WhatsApp";
+  if(b.type==="agendamento") return "Escolher dia e horário";
+  try{ return new URL(urlFinal(b)).hostname.replace(/^www\./,""); }catch(e){ return "Abrir link"; }
+}
+function abrirFoto(i){
+  FOTO_ATUAL=i; atualizarLightbox();
+  $("#lightbox").classList.add("aberto");
+  document.body.style.overflow="hidden";
+}
+function fecharFoto(){
+  $("#lightbox").classList.remove("aberto");
+  document.body.style.overflow="";
+}
+function navegarFoto(dir){
+  if(!FOTOS_ATUAIS.length) return;
+  FOTO_ATUAL=(FOTO_ATUAL+dir+FOTOS_ATUAIS.length)%FOTOS_ATUAIS.length;
+  atualizarLightbox();
+}
+function atualizarLightbox(){
+  $("#lightbox-img").src=FOTOS_ATUAIS[FOTO_ATUAL]||"";
+  $("#lightbox-contador").textContent=(FOTO_ATUAL+1)+" / "+FOTOS_ATUAIS.length;
+}
+function rolarCarrossel(dir){
+  const el=$("#carrossel"); if(!el) return;
+  el.scrollBy({left:dir*el.clientWidth*0.86,behavior:"smooth"});
+}
+function atualizarPontinhos(el){
+  const cards=el.children.length; if(!cards) return;
+  const i=Math.min(cards-1,Math.max(0,Math.round(el.scrollLeft/(el.scrollWidth/cards))));
+  document.querySelectorAll("#pontinhos i").forEach((d,j)=>d.classList.toggle("ativo",j===i));
+}
+async function compartilharPagina(){
+  const dados={title:NOME_ATUAL,text:"Conheça "+NOME_ATUAL,url:location.href};
+  try{
+    if(navigator.share){ await navigator.share(dados); return; }
+    throw new Error("sem share");
+  }catch(e){
+    if(e && e.name==="AbortError") return;
+    if(navigator.clipboard){
+      await navigator.clipboard.writeText(location.href);
+      const b=$("#btn-compartilhar"); if(b){ b.textContent="✅ Link copiado"; setTimeout(()=>b.textContent="↗ Compartilhar",2200); }
+    }
+  }
+}
+document.addEventListener("keydown",e=>{
+  const lb=$("#lightbox"); if(!lb||!lb.classList.contains("aberto")) return;
+  if(e.key==="Escape") fecharFoto();
+  if(e.key==="ArrowRight") navegarFoto(1);
+  if(e.key==="ArrowLeft") navegarFoto(-1);
+});
 async function telaPublica(username){
   const dados=await DB.perfilPublico(username);
   if(!dados){
@@ -664,27 +817,95 @@ async function telaPublica(username){
   const {profile:p,buttons,prices,gallery}=dados;
   const pro=ehPro(p), tema=TEMAS[p.theme]||TEMAS.verde;
   const botoesVisiveis=pro?buttons:buttons.slice(0,LIMITE_GRATIS);
+  const fotosVisiveis=gallery.slice(0,pro?FOTOS_PRO:FOTOS_GRATIS);
+  const precosVisiveis=pro?prices:[];
+  FOTOS_ATUAIS=fotosVisiveis.map(x=>x.image_url);
+  NOME_ATUAL=p.business_name;
   document.title=p.business_name+" — links";
   DB.contarVisita(username);
   const inicial=(p.business_name||"?").trim().charAt(0).toUpperCase();
+  const capa=p.cover_url||(fotosVisiveis[0]&&fotosVisiveis[0].image_url)||p.avatar_url||"";
+  const principal=botoesVisiveis.find(b=>b.type==="whatsapp"||b.type==="agendamento")||botoesVisiveis[0]||null;
+  const outrosBotoes=botoesVisiveis.filter(b=>b!==principal);
+  const corDestaque=(pro&&p.custom_color)?p.custom_color:tema.destaque;
+  const chips=[
+    fotosVisiveis.length?`📸 ${fotosVisiveis.length} foto${fotosVisiveis.length>1?"s":""} do trabalho`:"",
+    precosVisiveis.length?`💈 ${precosVisiveis.length} serviço${precosVisiveis.length>1?"s":""} com preço`:"",
+    botoesVisiveis.length?`🔗 ${botoesVisiveis.length} link${botoesVisiveis.length>1?"s":""}`:""
+  ].filter(Boolean);
   $("#app").innerHTML=`<div class="pub" style="background:${tema.fundo};color:${tema.texto}">
-    ${p.avatar_url?`<img class="avatar" src="${esc(p.avatar_url)}" alt="">`
-                  :`<div class="avatar-letra" style="background:${tema.destaque}">${esc(inicial)}</div>`}
-    <h1>${esc(p.business_name)}</h1>
-    ${p.bio?`<p class="bio">${esc(p.bio)}</p>`:'<div style="height:14px"></div>'}
-    <div class="botoes">
-      ${botoesVisiveis.map(b=>`<a class="botao" href="${esc(urlFinal(b))}" target="_blank" rel="noopener"
-        style="background:${pro&&p.custom_color?p.custom_color:tema.botao};color:${pro&&p.custom_color?"#fff":tema.botaoTexto};border:1.5px solid ${tema.destaque}55"
-        onclick="DB.contarClique('${b.id}')">
-        <span style="font-size:21px">${esc(b.icon)}</span><span>${esc(b.title)}</span><span class="seta">›</span></a>`).join("")
-        ||'<p style="opacity:.8">Nenhum link ainda.</p>'}
+    <div class="hero-card reveal visivel">
+      ${capa?`<img class="capa" src="${esc(capa)}" alt="">`
+            :`<div class="capa" style="background:radial-gradient(520px 300px at 50% 0%,${tema.destaque}66,transparent),linear-gradient(160deg,${tema.destaque}55,rgba(0,0,0,.55))"></div>`}
+      <div class="capa-grad"></div>
+      <button class="compartilhar" id="btn-compartilhar" onclick="compartilharPagina()">↗ Compartilhar</button>
+      <div class="hero-conteudo">
+        <div class="hero-linha">
+          ${p.avatar_url?`<img class="avatar" src="${esc(p.avatar_url)}" alt="">`
+                        :`<div class="avatar-letra" style="background:${corDestaque}">${esc(inicial)}</div>`}
+          <div><h1>${esc(p.business_name)}</h1><span class="usuario">@${esc(p.username)}</span></div>
+        </div>
+        ${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${c}</span>`).join("")}</div>`:""}
+      </div>
     </div>
-    ${pro&&prices.length?`<div class="precos"><h2>Serviços e preços</h2>
-      ${prices.map(x=>`<div class="preco-linha"><span>${esc(x.name)}</span><b>${esc(x.price)}</b></div>`).join("")}</div>`:""}
-    ${pro&&gallery.length?`<div class="galeria"><h2>Nosso trabalho</h2>
-      <div class="grade">${gallery.slice(0,12).map(x=>`<img src="${esc(x.image_url)}" alt="" loading="lazy">`).join("")}</div></div>`:""}
-    ${pro?"":`<p class="marca">Feito com <a href="${location.pathname}">${esc(CFG.nomePlataforma||"BioFácil")}</a> — crie a sua grátis</p>`}
+    <div class="pub-wrap">
+      ${principal?`<a class="cta-principal reveal" style="background:linear-gradient(135deg,${corDestaque},${corDestaque}bb);--d:.05s"
+        href="${esc(urlFinal(principal))}" target="_blank" rel="noopener" onclick="DB.contarClique('${principal.id}')">
+        <span style="font-size:22px">${esc(principal.icon)}</span><span>${esc(principal.title)}</span><span>›</span></a>`:""}
+      ${p.bio?`<section class="secao reveal" style="--d:.1s">
+        <div class="secao-cab"><small>Sobre</small><h2>Conheça a gente</h2></div>
+        <div class="sobre">${esc(p.bio)}</div></section>`:""}
+      ${outrosBotoes.length?`<section class="secao reveal" style="--d:.15s">
+        <div class="secao-cab"><small>Contato e links</small><h2>Fale com a gente</h2></div>
+        <div class="botoes">
+          ${outrosBotoes.map((b,i)=>`<a class="botao ${outrosBotoes.length%2&&i===outrosBotoes.length-1?"destaque":""}" href="${esc(urlFinal(b))}" target="_blank" rel="noopener"
+            style="background:${tema.botao};color:${tema.botaoTexto};border:1.5px solid ${tema.destaque}55"
+            onclick="DB.contarClique('${b.id}')">
+            <span class="icone">${esc(b.icon)}</span>
+            <span>${esc(b.title)}<small>${esc(subtituloBotao(b))}</small></span>
+            <span class="seta">›</span></a>`).join("")}
+        </div></section>`:""}
+      ${precosVisiveis.length?`<section class="secao reveal">
+        <div class="secao-cab"><small>Serviços</small><h2>Serviços e preços</h2></div>
+        <div class="precos-card">
+          ${precosVisiveis.map(x=>`<div class="preco-linha"><span>${esc(x.name)}</span><span class="pontos"></span><b style="background:${corDestaque}">${esc(x.price)}</b></div>`).join("")}
+        </div></section>`:""}
+      ${fotosVisiveis.length?`<section class="secao reveal">
+        <div class="secao-cab"><small>Galeria</small><h2>Nosso trabalho</h2></div>
+        <div class="carrossel-wrap">
+          <div class="carrossel" id="carrossel" onscroll="atualizarPontinhos(this)">
+            ${fotosVisiveis.map((x,i)=>`<button class="foto-card" onclick="abrirFoto(${i})" aria-label="Ampliar foto ${i+1}">
+              <img src="${esc(x.image_url)}" alt="" loading="${i?"lazy":"eager"}"><span>🔍 Ampliar</span></button>`).join("")}
+          </div>
+          ${fotosVisiveis.length>1?`<div class="carrossel-nav">
+            <button onclick="rolarCarrossel(-1)" aria-label="Foto anterior">‹</button>
+            <div class="pontinhos" id="pontinhos">${fotosVisiveis.map((_,i)=>`<i class="${i?"":"ativo"}"></i>`).join("")}</div>
+            <button onclick="rolarCarrossel(1)" aria-label="Próxima foto">›</button></div>`:""}
+        </div>
+        ${fotosVisiveis.length>3?`<div class="grade-fotos">
+          ${fotosVisiveis.map((x,i)=>`<button onclick="abrirFoto(${i})" aria-label="Ampliar foto ${i+1}">
+            <img src="${esc(x.image_url)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}
+      </section>`:""}
+      ${!botoesVisiveis.length&&!p.bio&&!fotosVisiveis.length?`<p style="text-align:center;opacity:.8;margin-top:30px">Página em construção — volte em breve.</p>`:""}
+      ${pro?"":`<p class="marca">Feito com <a href="${location.pathname}">${esc(CFG.nomePlataforma||"BioFácil")}</a> — crie a sua grátis</p>`}
+    </div>
+    ${principal?`<div class="barra-fixa">
+      <a href="${esc(urlFinal(principal))}" target="_blank" rel="noopener" style="background:${corDestaque}"
+        onclick="DB.contarClique('${principal.id}')"><span>${esc(principal.icon)}</span><span>${esc(principal.title)}</span></a>
+      <button onclick="compartilharPagina()" aria-label="Compartilhar página">↗</button>
+    </div>`:""}
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this)fecharFoto()">
+      <img id="lightbox-img" alt="Foto ampliada">
+      <button class="fechar" onclick="fecharFoto()" aria-label="Fechar">✕</button>
+      ${fotosVisiveis.length>1?`<button class="ant" onclick="navegarFoto(-1)" aria-label="Foto anterior">‹</button>
+      <button class="prox" onclick="navegarFoto(1)" aria-label="Próxima foto">›</button>`:""}
+      <div class="contador" id="lightbox-contador"></div>
+    </div>
   </div>`;
+  const obs=new IntersectionObserver(entradas=>{
+    entradas.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("visivel"); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  document.querySelectorAll(".reveal:not(.visivel)").forEach(el=>obs.observe(el));
 }
 
 /* ---------- Roteador ---------- */

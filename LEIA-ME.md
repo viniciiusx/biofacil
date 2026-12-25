@@ -52,15 +52,23 @@ pro grátis sozinho, sem apagar nada.
 
 ## Grátis x Pro (como está no sistema)
 
+A página pública de cada cliente é uma **landing page**: capa/banner
+do negócio (foto grande no topo; sem capa, usa a 1ª foto da galeria
+ou fundo do tema), avatar, botão principal de contato, seções
+Sobre / Contato e links / Serviços e preços / Galeria, carrossel de
+fotos com toque pra ampliar (lightbox), animações de entrada,
+botão de compartilhar e barra fixa de contato no celular.
+
 | Recurso | Grátis | Pro |
 |---|---|---|
+| Landing page com capa | ✅ | ✅ |
 | Botões | até 5 | ilimitados |
-| Temas | 3 | 8 + cor própria |
+| Temas | 3 | 10 + cor própria |
 | Marca da plataforma no rodapé | aparece | removida |
 | Estatísticas | total de visitas | por dia e por botão |
 | Botão de agendamento | ❌ | ✅ |
 | Tabela de preços | ❌ | ✅ |
-| Galeria de fotos (12) | ❌ | ✅ |
+| Galeria de fotos | até 3 | até 12, em destaque |
 | QR Code pra loja | ❌ | ✅ |
 
 ## Limites honestos
