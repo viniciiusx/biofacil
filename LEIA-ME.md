@@ -11,14 +11,25 @@ Nome provisório: **BioFácil** (troca fácil no `config.js`).
 - `config.js` — preços, chave Pix, WhatsApp de suporte, senha do admin
   local e ligação com o Supabase
 - `supabase-schema.sql` — banco de dados pronto pra colar no Supabase
-- `panda3d.js` — mascote panda **3D de verdade** (WebGL/Three.js via
-  CDN): personagem original montado com primitivas 3D no código, com
-  luz/sombra em tempo real e animações procedurais (respira, pisca,
-  olha seguindo mouse/toque, acena, pula com squash-and-stretch,
-  comemora, pensa, chama pra criar a página e solta corações ao
-  tocar). Se o WebGL ou a CDN falharem, mostra um fallback elegante;
-  respeita `prefers-reduced-motion`. Ao publicar, subir também o
-  `panda3d.js` na raiz do repositório.
+- `panda3d.js` + `panda.glb` — mascote panda **3D real**
+  (WebGL/Three.js via CDN, com import map no `index.html`). O modelo
+  foi gerado no **TRELLIS** (demo do Hugging Face, conta
+  **Viniciiusx**) a partir da imagem de conceito aprovada
+  (`conceito-panda/`), baixado como GLB texturizado
+  (`modelo-panda/panda-trellis.glb`) e depois **riggado e animado no
+  Blender** por código: 11 ossos (quadril, torso, cabeca, braços e
+  antebraços esquerdo/direito, pernas e canelas) com pesos por
+  região suaves e 7 clipes (`idle`, `acenar`, `comemorar`, `pular`,
+  `feliz`, `pensar`, `chamar`). O `panda.glb` publicado tem ~816 KB
+  (textura WebP 1024, sombreamento suave). No site ele respira no
+  idle, olha seguindo mouse/toque (rotação extra no osso `cabeca`
+  por cima do clipe), faz ações automáticas ocasionais e ao tocar
+  alterna comemorar/pular/acenar/feliz/chamar com corações e
+  squash-and-stretch no pulo. Se o WebGL, a CDN ou o GLB falharem,
+  mostra um fallback elegante; respeita `prefers-reduced-motion`
+  (pose de aceno parada) e pausa fora da tela/aba oculta. Ao
+  publicar, subir `index.html`, `panda3d.js` e `panda.glb` na raiz
+  do repositório.
 
 ## Como funciona hoje (modo local / teste)
 
